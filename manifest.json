@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "pumbah.MarketWatch",
+  "name": "Market Watch",
+  "version": "0.1.0",
+  "author": "pumbah",
+  "license": "MIT",
+  "description": "Intraday stock and forex charts from Yahoo Finance.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Market Watch",
+    "description": "15-minute stock and forex candles with four hours of history.",
+    "category": "Finance",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "symbols": "AAPL,MSFT,EURUSD=X,GBPUSD=X",
+      "timeframe": "15m",
+      "refreshSeconds": 60,
+      "apiKeySource": "none",
+      "apiKey": "",
+      "apiKeyFile": "",
+      "apiKeyEnv": "YAHOO_FINANCE_API_KEY",
+      "endpointTemplate": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval={interval}&range={range}&includePrePost=false&events=div%2Csplits"
+    },
+    "schema": [
+      { "key": "symbols", "type": "string", "label": "Symbols (comma separated)", "defaultValue": "AAPL,MSFT,EURUSD=X,GBPUSD=X" },
+      { "key": "timeframe", "type": "string", "label": "Timeframe", "defaultValue": "15m" },
+      { "key": "refreshSeconds", "type": "integer", "label": "Refresh interval (seconds)", "min": 30, "max": 900, "step": 30, "defaultValue": 60 },
+      { "key": "apiKeySource", "type": "string", "label": "API key source (none, inline, file, env)", "defaultValue": "none" },
+      { "key": "apiKey", "type": "string", "label": "API key (optional)", "defaultValue": "" },
+      { "key": "apiKeyFile", "type": "string", "label": "API key file (optional)", "defaultValue": "" },
+      { "key": "apiKeyEnv", "type": "string", "label": "API key environment variable", "defaultValue": "YAHOO_FINANCE_API_KEY" },
+      { "key": "endpointTemplate", "type": "string", "label": "Endpoint template ({symbol}, {interval}, {range}, optional {key})", "defaultValue": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval={interval}&range={range}&includePrePost=false&events=div%2Csplits" }
+    ]
+  }
+}
